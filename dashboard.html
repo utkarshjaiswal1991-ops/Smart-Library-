@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard | Smart Library</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">Smart Library — Student Portal</div>
+    <div class="topbar-actions">
+      <span id="userBadge">Loading...</span>
+      <a id="adminLink" href="/admin" class="btn btn-outline btn-sm" style="display:none;">Admin Panel</a>
+      <button id="changePwOpenBtn" class="btn btn-outline btn-sm">Change Password</button>
+      <button id="logoutBtn" class="btn btn-danger btn-sm">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="dashAlert" class="alert"></div>
+
+    <section class="stats-grid">
+      <div class="stat-card"><div class="stat-label">Total Seats</div><div class="stat-value" id="statTotal">0</div></div>
+      <div class="stat-card"><div class="stat-label">Available</div><div class="stat-value" id="statAvail">0</div></div>
+      <div class="stat-card"><div class="stat-label">Reserved</div><div class="stat-value" id="statRes">0</div></div>
+      <div class="stat-card"><div class="stat-label">Occupied</div><div class="stat-value" id="statOcc">0</div></div>
+    </section>
+
+    <section class="main-grid">
+      <div class="card">
+        <h3>Section A — Seat Availability</h3>
+        <div id="seatGrid" class="seat-grid"></div>
+      </div>
+
+      <div class="card">
+        <h3>Reservation &amp; QR Check-In</h3>
+        <div id="bookingPanel"></div>
+      </div>
+    </section>
+
+    <section class="main-grid">
+      <div class="card">
+        <h3>My Attendance &amp; Booking History</h3>
+        <table>
+          <thead><tr><th>Seat</th><th>Status</th><th>Start</th><th>Checked In</th></tr></thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Notifications</h3>
+        <div id="notifList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- QR Modal -->
+  <div id="qrModal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-card" style="text-align:center;">
+      <div class="modal-head">
+        <h3>QR Entry Pass</h3>
+        <button type="button" id="closeQrBtn" class="close-btn">&times;</button>
+      </div>
+      <div id="qrBox" style="display:inline-block; padding:12px; border:2px dashed #cbd5e1; border-radius:12px;"></div>
+      <p id="qrTokenText" class="subtext" style="margin-top:10px; word-break:break-all;"></p>
+      <button id="qrScanBtn" class="btn btn-success" style="width:100%;">Scan &amp; Check In Now</button>
+    </div>
+  </div>
+
+  <!-- Change Password Modal -->
+  <div id="pwModal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Change Password</h3>
+        <button type="button" id="closePwBtn" class="close-btn">&times;</button>
+      </div>
+      <div id="pwAlert" class="alert"></div>
+      <form id="changePwForm">
+        <div class="form-group"><label for="curPw">Current Password</label><input id="curPw" type="password" required></div>
+        <div class="form-group"><label for="newPw">New Password (min 6 chars)</label><input id="newPw" type="password" minlength="6" required></div>
+        <button type="submit" class="btn btn-primary">Update Password</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/static/js/qrcode.min.js"></script>
+  <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+[
+  "test_app.py::test_five_unique_students_seeded",
+  "test_app.py::test_forgot_and_reset_password_flow",
+  "test_app.py::test_reservation_qr_checkin_checkout_and_admin_manual_backup",
+  "test_app.py::test_student_and_admin_login_and_password_change"
+]

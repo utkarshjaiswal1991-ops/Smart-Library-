@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Smart Library</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">Smart Library — Administrator Portal</div>
+    <div class="topbar-actions">
+      <a href="/dashboard" class="btn btn-outline btn-sm">Student View</a>
+      <button id="adminLogoutBtn" class="btn btn-danger btn-sm">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="adminAlert" class="alert"></div>
+
+    <section class="main-grid">
+      <div class="card">
+        <h3>Add Student Account</h3>
+        <form id="addStudentForm">
+          <div class="form-group"><label for="newUid">Student ID</label><input id="newUid" type="text" placeholder="e.g. SL006" required></div>
+          <div class="form-group"><label for="newName">Full Name</label><input id="newName" type="text" required></div>
+          <div class="form-group"><label for="newContact">Verified Contact</label><input id="newContact" type="text" placeholder="email@library.local" required></div>
+          <div class="form-group"><label for="newTempPw">Temporary Password</label><input id="newTempPw" type="password" minlength="6" required></div>
+          <button type="submit" class="btn btn-primary">Create Student</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Registered Students</h3>
+        <table>
+          <thead><tr><th>ID</th><th>Name</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="studentsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Active &amp; Recent Reservations (Manual Check-In Backup)</h3>
+      <table>
+        <thead><tr><th>User</th><th>Seat</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="resBody"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h3>Entry / Exit &amp; Audit Records</h3>
+      <table>
+        <thead><tr><th>Actor</th><th>Action</th><th>Details</th><th>Time</th></tr></thead>
+        <tbody id="logsBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="/static/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Smart Library Management System</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="auth-page">
+    <section class="auth-hero">
+      <span class="badge-pill">Smart Library Management System</span>
+      <h1>Digital Seat Booking &amp; QR Entry</h1>
+      <p>Eliminate queues and manual register entries. Reserve study seats, check in with QR, and manage library attendance digitally.</p>
+      <div class="hero-points">
+        <div class="hero-point">Live Seat Availability &amp; Instant Booking</div>
+        <div class="hero-point">QR-Based Check-In &amp; Manual Admin Backup</div>
+        <div class="hero-point">Digital Attendance &amp; Entry/Exit History</div>
+      </div>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-card">
+        <h2>Portal Sign In</h2>
+        <p class="subtext">Enter your Student ID or Admin ID to continue</p>
+
+        <div id="loginAlert" class="alert" role="alert"></div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="userId">Student ID / User ID</label>
+            <input id="userId" type="text" placeholder="e.g. SL001 or ADMIN001" required autocomplete="username">
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="input-wrap">
+              <input id="password" type="password" placeholder="Enter your password" required autocomplete="current-password">
+              <button type="button" id="togglePwBtn" class="pw-toggle" aria-label="Show or hide password">👁️</button>
+            </div>
+          </div>
+
+          <button type="submit" id="loginBtn" class="btn btn-primary">Sign In →</button>
+        </form>
+
+        <button type="button" id="openForgotBtn" class="btn-link">Forgot Password?</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Forgot / Reset Password Modal -->
+  <div id="forgotModal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Reset Password</h3>
+        <button type="button" id="closeForgotBtn" class="close-btn">&times;</button>
+      </div>
+      <div id="forgotAlert" class="alert"></div>
+
+      <form id="forgotRequestForm">
+        <p class="subtext">Verify your User ID and registered contact to generate a 15-minute reset token, or ask your library administrator to issue one.</p>
+        <div class="form-group">
+          <label for="fpUserId">User ID</label>
+          <input id="fpUserId" type="text" placeholder="e.g. SL001" required>
+        </div>
+        <div class="form-group">
+          <label for="fpContact">Registered Contact</label>
+          <input id="fpContact" type="text" placeholder="e.g. name@library.local" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Verify &amp; Get Reset Token</button>
+      </form>
+
+      <form id="resetConfirmForm" style="margin-top:16px; display:none;">
+        <div class="form-group">
+          <label for="rpToken">Reset Token</label>
+          <input id="rpToken" type="text" required>
+        </div>
+        <div class="form-group">
+          <label for="rpNewPw">New Password (min 6 chars)</label>
+          <input id="rpNewPw" type="password" minlength="6" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Confirm New Password</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/static/js/login.js"></script>
+</body>
+</html>
